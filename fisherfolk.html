@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fisherfolk Registry - Fisheries MIS</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo-icon">🐟</div>
+        <div class="brand-text">
+          <h1>Fisheries MIS</h1>
+          <span>Regulatory Office</span>
+        </div>
+      </div>
+
+      <div class="nav-scroller">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+        <a href="fisherfolk.html" class="nav-item active">👥 Fisherfolk Registry</a>
+        <a href="permits.html" class="nav-item">📜 Permits & Licenses</a>
+        <a href="fishcatch.html" class="nav-item">⚖️ Fish Catch Records</a>
+        <a href="egg.html" class="nav-item">🥚 Egg Distribution</a>
+        <a href="equipment.html" class="nav-item">🚤 Boat & Equipment</a>
+        <a href="inspection.html" class="nav-item">🔍 Inspection Reports</a>
+
+        <div class="nav-section-title">Utility</div>
+        <a href="reports.html" class="nav-item">📈 Reports</a>
+        <a href="search.html" class="nav-item">🔎 Global Search</a>
+        <a href="backup.html" class="nav-item">💾 Backup Data</a>
+        <a href="settings.html" class="nav-item">⚙️ Settings</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-info-mini">
+            <div class="user-avatar">AD</div>
+            <div class="user-details">
+              <h4>Admin Officer</h4>
+              <p>Municipal Unit</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" class="btn btn-outline btn-sm" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-block">
+          <h2>Municipal Fisherfolk Registry</h2>
+          <p>Master record of licensed and registered local fisherfolk</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="openAddModal()">+ Register Fisherfolk</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <div class="card">
+          <div class="card-body">
+            <!-- Search & Filter Controls -->
+            <div class="toolbar-grid">
+              <div class="search-input-wrap">
+                <span class="search-icon-fixed">🔍</span>
+                <input type="text" id="search-input" placeholder="Search by name, ID, or barangay...">
+              </div>
+
+              <select id="status-filter" class="filter-select">
+                <option value="ALL">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+
+              <select id="area-filter" class="filter-select">
+                <option value="ALL">All Fishing Areas</option>
+                <option value="Municipal Waters Area 1">Municipal Waters Area 1</option>
+                <option value="Municipal Waters Area 2">Municipal Waters Area 2</option>
+                <option value="Estuary Zone B">Estuary Zone B</option>
+                <option value="Outer Reef Sector 4">Outer Reef Sector 4</option>
+              </select>
+            </div>
+
+            <!-- Fisherfolk Data Table -->
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fisherfolk ID</th>
+                    <th>Full Name</th>
+                    <th>Address / Barangay</th>
+                    <th>Contact No.</th>
+                    <th>Fishing Area</th>
+                    <th>Status</th>
+                    <th>Reg. Date</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="fisherfolk-tbody">
+                  <!-- Dito ilalagay ng JS ang data -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal Form Popup -->
+  <div class="modal-backdrop" id="ff-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Register Fisherfolk</h3>
+        <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      </div>
+
+      <form id="ff-form">
+        <div class="modal-body">
+          <input type="hidden" id="edit-id">
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="ff-id">Fisherfolk ID *</label>
+              <input type="text" id="ff-id" required readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="ff-name">Full Name *</label>
+              <input type="text" id="ff-name" placeholder="e.g. Juan Santos" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="ff-address">Residential Address / Barangay *</label>
+              <input type="text" id="ff-address" placeholder="e.g. Brgy. Poblacion 1, Coastal Zone" required>
+            </div>
+
+            <div class="form-group">
+              <label for="ff-contact">Contact Number *</label>
+              <input type="tel" id="ff-contact" placeholder="09XX-XXX-XXXX" required>
+            </div>
+
+            <div class="form-group">
+              <label for="ff-dob">Date of Birth</label>
+              <input type="date" id="ff-dob">
+            </div>
+
+            <div class="form-group">
+              <label for="ff-gender">Gender</label>
+              <select id="ff-gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ff-area">Assigned Fishing Area</label>
+              <select id="ff-area">
+                <option value="Municipal Waters Area 1">Municipal Waters Area 1</option>
+                <option value="Municipal Waters Area 2">Municipal Waters Area 2</option>
+                <option value="Estuary Zone B">Estuary Zone B</option>
+                <option value="Outer Reef Sector 4">Outer Reef Sector 4</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ff-status">Status</label>
+              <select id="ff-status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ff-regdate">Registration Date</label>
+              <input type="date" id="ff-regdate" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-btn">Save Fisherfolk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="fisherfolk.js"></script>
+</body>
+</html>

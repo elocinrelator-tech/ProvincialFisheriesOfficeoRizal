@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Fisheries Regulatory MIS</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-viewport">
+
+  <div class="login-card">
+    <!-- Header / Branding -->
+    <div class="login-header">
+      <div class="login-seal">⚓</div>
+      <h2>Provincial Fisheries Office Rizal</h2>
+      <p>Estacio Blvd. Brgy. San Roque, Cardona Rizal</p>
+    </div>
+
+    <!-- Login Form Area -->
+    <div class="login-body">
+      <!-- Error Message Box -->
+      <div id="login-alert" class="auth-alert error">
+        <span>⚠️</span>
+        <span id="login-alert-text">Invalid administrative credentials.</span>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Administrative Username</label>
+          <input 
+            type="text" 
+            id="username" 
+            placeholder="Enter username" 
+            required 
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Security Password</label>
+          <div class="password-input-group">
+            <input 
+              type="password" 
+              id="password" 
+              placeholder="Enter password" 
+              required 
+              autocomplete="current-password"
+            >
+            <button type="button" id="toggle-pw-btn" class="password-toggle-btn">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          Sign In to Portal
+        </button>
+      </form>
+
+      <!-- Demo Guide Box -->
+      <div class="login-hint-box">
+        <strong>Demo Account:</strong><br>
+        Username: <code>admin</code><br>
+        Password: <code>fisheries123</code>
+      </div>
+
+      <div class="login-footer-notice">
+        🔒 Authorized Fisheries Office Personnel Only.
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

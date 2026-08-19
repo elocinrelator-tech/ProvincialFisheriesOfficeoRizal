@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backup & Recovery - Fisheries MIS</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo-icon">🐟</div>
+        <div class="brand-text">
+          <h1>Fisheries MIS</h1>
+          <span>Regulatory Office</span>
+        </div>
+      </div>
+
+      <div class="nav-scroller">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+        <a href="fisherfolk.html" class="nav-item">👥 Fisherfolk Registry</a>
+        <a href="permits.html" class="nav-item">📜 Permits & Licenses</a>
+        <a href="fishcatch.html" class="nav-item">⚖️ Fish Catch Records</a>
+        <a href="egg.html" class="nav-item">🥚 Egg Distribution</a>
+        <a href="equipment.html" class="nav-item">🚤 Boat & Equipment</a>
+        <a href="inspection.html" class="nav-item">🔍 Inspection Reports</a>
+
+        <div class="nav-section-title">Utility</div>
+        <a href="reports.html" class="nav-item">📈 Reports</a>
+        <a href="search.html" class="nav-item">🔎 Global Search</a>
+        <a href="backup.html" class="nav-item">💾 Backup Data</a>
+        <a href="settings.html" class="nav-item">⚙️ Settings</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-info-mini">
+            <div class="user-avatar">AD</div>
+            <div class="user-details">
+              <h4>Admin Officer</h4>
+              <p>Municipal Unit</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" class="btn btn-outline btn-sm" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-block">
+          <h2>Data Backup, Restore & System Health</h2>
+          <p>Create full JSON system snapshots, restore archived datasets, or reset browser storage</p>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Storage Metrics Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-wrap">💾</div>
+            <div class="metric-content">
+              <h3 id="stat-total-records">0</h3>
+              <p>Total Stored Records</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">⚡</div>
+            <div class="metric-content">
+              <h3 id="stat-storage-size">0 KB</h3>
+              <p>LocalStorage Used</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🛡️</div>
+            <div class="metric-content">
+              <h3>Client-Side</h3>
+              <p>Storage Environment</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🟢</div>
+            <div class="metric-content">
+              <h3 id="stat-backup-status">Healthy</h3>
+              <p>Database Integrity</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Grid: Export & Import Cards -->
+        <div class="dashboard-split-grid">
+          <!-- CARD 1: EXPORT BACKUP -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📦 Export Complete System Snapshot</h3>
+            </div>
+            <div class="card-body">
+              <p style="color: var(--text-muted); margin-bottom: 18px; line-height: 1.6;">
+                I-download ang buong database snapshot bilang isang <code>.json</code> file. Naglalaman ito ng lahat ng mga mangingisda, lisensya, fish catch yields, dispersal records, bangka, at inspeksyon.
+              </p>
+              <button class="btn btn-primary" onclick="exportJSONBackup()" style="padding: 10px 20px;">
+                📥 Download JSON Backup File
+              </button>
+            </div>
+          </div>
+
+          <!-- CARD 2: RESTORE BACKUP -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📥 Restore System from Backup File</h3>
+            </div>
+            <div class="card-body">
+              <p style="color: var(--text-muted); margin-bottom: 14px; line-height: 1.6;">
+                Pumili ng naunang nai-download na <code>.json</code> backup file upang maibalik ang mga naitalang records sa browser na ito.
+              </p>
+              <input type="file" id="backup-file-input" accept=".json" style="margin-bottom: 14px; font-size: 13px;">
+              <br>
+              <button class="btn btn-navy" onclick="restoreJSONBackup()" style="padding: 10px 20px;">
+                🔄 Restore / Import Data
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: DANGER ZONE / FACTORY RESET -->
+        <div class="card" style="border-color: #fca5a5;">
+          <div class="card-header" style="background: #fff5f5; border-bottom-color: #fee2e2;">
+            <h3 class="card-title" style="color: #991b1b;">⚠️ Danger Zone: Factory Reset System</h3>
+          </div>
+          <div class="card-body">
+            <p style="color: #7f1d1d; margin-bottom: 16px; line-height: 1.6;">
+              Buburahin nito ang lahat ng idinagdag o binagong records sa iyong browser at ibabalik ang system sa orihinal na default seed dataset. Gamitin lamang ito kung nais magsimula muli para sa panibagong demo.
+            </p>
+            <button class="btn btn-danger" onclick="factoryResetSystem()">
+              🗑️ Revert to Factory Defaults
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="backup.js"></script>
+</body>
+</html>

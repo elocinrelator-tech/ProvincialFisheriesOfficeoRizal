@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Fisheries Regulatory MIS</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Complete Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo-icon">🐟</div>
+        <div class="brand-text">
+          <h1>Fisheries MIS</h1>
+          <span>Regulatory Office</span>
+        </div>
+      </div>
+
+      <div class="nav-scroller">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item active">📊 Dashboard</a>
+        <a href="fisherfolk.html" class="nav-item">👥 Fisherfolk Registry</a>
+        <a href="permits.html" class="nav-item">📜 Permits & Licenses</a>
+        <a href="fishcatch.html" class="nav-item">⚖️ Fish Catch Records</a>
+        <a href="egg.html" class="nav-item">🥚 Egg Distribution</a>
+        <a href="equipment.html" class="nav-item">🚤 Boat & Equipment</a>
+        <a href="inspection.html" class="nav-item">🔍 Inspection Reports</a>
+
+        <div class="nav-section-title">Analysis & Utility</div>
+        <a href="reports.html" class="nav-item">📈 Report Generator</a>
+        <a href="search.html" class="nav-item">🔎 Global Search</a>
+        <a href="backup.html" class="nav-item">💾 Backup & Recovery</a>
+        <a href="settings.html" class="nav-item">⚙️ Settings</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-info-mini">
+            <div class="user-avatar">AD</div>
+            <div class="user-details">
+              <h4>Admin Officer</h4>
+              <p>Municipal Unit</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" class="btn btn-outline btn-sm" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-block">
+          <h2>Welcome, Administrator! 👋</h2>
+          <p>Real-time municipal fisheries regulatory indicators</p>
+        </div>
+        <div class="header-actions">
+          <div class="date-pill" id="current-date-pill">🗓️ Today</div>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- 5 Metric Summary Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-wrap">👥</div>
+            <div class="metric-content">
+              <h3 id="stat-fisherfolk">0</h3>
+              <p>Registered Fisherfolk</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">📜</div>
+            <div class="metric-content">
+              <h3 id="stat-permits">0</h3>
+              <p>Active Permits</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">⚖️</div>
+            <div class="metric-content">
+              <h3 id="stat-catch">0 kg</h3>
+              <p>Total Recorded Catch</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🥚</div>
+            <div class="metric-content">
+              <h3 id="stat-egg">0</h3>
+              <p>Distributed Eggs/Fry</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🔍</div>
+            <div class="metric-content">
+              <h3 id="stat-inspections">0</h3>
+              <p>Inspections Logged</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split View: Catch Trends Chart & Quick Action Buttons -->
+        <div class="dashboard-split-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Daily Fish Catch Yield (kg)</h3>
+            </div>
+            <div class="card-body">
+              <div class="bar-chart-container" id="bar-chart-wrap">
+                <!-- Dynamically generated bars -->
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Quick Action Shortcuts</h3>
+            </div>
+            <div class="card-body" style="display: flex; flex-direction: column; gap: 10px;">
+              <a href="fisherfolk.html" class="btn btn-primary" style="justify-content: flex-start;">+ Register Fisherfolk</a>
+              <a href="permits.html" class="btn btn-navy" style="justify-content: flex-start;">+ Issue New Permit</a>
+              <a href="fishcatch.html" class="btn btn-outline" style="justify-content: flex-start;">+ Record Catch Log</a>
+              <a href="search.html" class="btn btn-outline" style="justify-content: flex-start;">🔎 Global Search Registry</a>
+              <a href="settings.html" class="btn btn-outline" style="justify-content: flex-start;">⚙️ System Settings</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Permits Status Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Permit Statuses</h3>
+            <a href="permits.html" class="btn btn-outline btn-sm">View All Permits</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Permit #</th>
+                  <th>Fisherfolk Name</th>
+                  <th>Permit Type</th>
+                  <th>Expiration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-permits-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

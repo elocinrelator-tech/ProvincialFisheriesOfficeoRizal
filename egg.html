@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egg & Fingerling Distribution - Fisheries MIS</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo-icon">🐟</div>
+        <div class="brand-text">
+          <h1>Fisheries MIS</h1>
+          <span>Regulatory Office</span>
+        </div>
+      </div>
+
+      <div class="nav-scroller">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+        <a href="fisherfolk.html" class="nav-item">👥 Fisherfolk Registry</a>
+        <a href="permits.html" class="nav-item">📜 Permits & Licenses</a>
+        <a href="fishcatch.html" class="nav-item">⚖️ Fish Catch Records</a>
+        <a href="egg.html" class="nav-item active">🥚 Egg Distribution</a>
+        <a href="equipment.html" class="nav-item">🚤 Boat & Equipment</a>
+        <a href="inspection.html" class="nav-item">🔍 Inspection Reports</a>
+
+        <div class="nav-section-title">Utility</div>
+        <a href="reports.html" class="nav-item">📈 Reports</a>
+        <a href="search.html" class="nav-item">🔎 Global Search</a>
+        <a href="backup.html" class="nav-item">💾 Backup Data</a>
+        <a href="settings.html" class="nav-item">⚙️ Settings</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-info-mini">
+            <div class="user-avatar">AD</div>
+            <div class="user-details">
+              <h4>Admin Officer</h4>
+              <p>Municipal Unit</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" class="btn btn-outline btn-sm" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-block">
+          <h2>Egg & Fingerling Dispersal Management</h2>
+          <p>Track municipal hatchery dispersal, fingerling allocations, and aquaculture assistance</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="openAddModal()">+ New Distribution</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Live Metric Summary Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🥚</div>
+            <div class="metric-content">
+              <h3 id="stat-total-eggs">0</h3>
+              <p>Total Fry/Eggs Dispersed</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">✅</div>
+            <div class="metric-content">
+              <h3 id="stat-completed-batches">0</h3>
+              <p>Completed Batches</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🚚</div>
+            <div class="metric-content">
+              <h3 id="stat-intransit-batches">0</h3>
+              <p>Batches In Transit</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">👥</div>
+            <div class="metric-content">
+              <h3 id="stat-total-recipients">0</h3>
+              <p>Total Beneficiaries</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ledger Card -->
+        <div class="card">
+          <div class="card-body">
+            <!-- Search & Filter Controls -->
+            <div class="toolbar-grid">
+              <div class="search-input-wrap">
+                <span class="search-icon-fixed">🔍</span>
+                <input type="text" id="search-input" placeholder="Search recipient, distribution ID, or purpose...">
+              </div>
+
+              <select id="status-filter" class="filter-select">
+                <option value="ALL">All Statuses</option>
+                <option value="Completed">Completed</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Pending Dispatch">Pending Dispatch</option>
+              </select>
+
+              <select id="purpose-filter" class="filter-select">
+                <option value="ALL">All Purposes</option>
+                <option value="Tilapia Restocking">Tilapia Restocking</option>
+                <option value="Milkfish Broodstock Hatch">Milkfish Broodstock Hatch</option>
+                <option value="Carp & Catfish Seeding">Carp & Catfish Seeding</option>
+                <option value="Livelihood Assistance">Livelihood Assistance</option>
+              </select>
+            </div>
+
+            <!-- Distribution Data Table -->
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Dist. ID</th>
+                    <th>Recipient / Beneficiary</th>
+                    <th>Date</th>
+                    <th>Quantity (Fry/Eggs)</th>
+                    <th>Purpose / Program</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="egg-tbody">
+                  <!-- JS generated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal Popup -->
+  <div class="modal-backdrop" id="egg-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Record Egg Distribution</h3>
+        <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      </div>
+
+      <form id="egg-form">
+        <div class="modal-body">
+          <input type="hidden" id="edit-id">
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="e-id">Distribution ID *</label>
+              <input type="text" id="e-id" required readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="e-date">Distribution Date *</label>
+              <input type="date" id="e-date" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="e-recip">Recipient / Beneficiary Name *</label>
+              <input type="text" id="e-recip" placeholder="e.g. Juan Santos / Coastal Coop" required>
+            </div>
+
+            <div class="form-group">
+              <label for="e-qty">Quantity (Fry / Eggs) *</label>
+              <input type="number" id="e-qty" min="1" placeholder="e.g. 5000" required>
+            </div>
+
+            <div class="form-group">
+              <label for="e-status">Distribution Status *</label>
+              <select id="e-status" required>
+                <option value="Completed">Completed</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Pending Dispatch">Pending Dispatch</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="e-purpose">Purpose / Program *</label>
+              <select id="e-purpose" required>
+                <option value="Tilapia Restocking">Tilapia Restocking</option>
+                <option value="Milkfish Broodstock Hatch">Milkfish Broodstock Hatch</option>
+                <option value="Carp & Catfish Seeding">Carp & Catfish Seeding</option>
+                <option value="Livelihood Assistance">Livelihood Assistance</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="e-remarks">Hatchery Logistics & Remarks</label>
+              <textarea id="e-remarks" rows="2" placeholder="e.g. Dispersed at Sector 1 Hatchery with oxygenated tanks"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="egg.js"></script>
+</body>
+</html>

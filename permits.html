@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permits & Licenses - Fisheries MIS</title>
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo-icon">🐟</div>
+        <div class="brand-text">
+          <h1>Fisheries MIS</h1>
+          <span>Regulatory Office</span>
+        </div>
+      </div>
+
+      <div class="nav-scroller">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+        <a href="fisherfolk.html" class="nav-item">👥 Fisherfolk Registry</a>
+        <a href="permits.html" class="nav-item active">📜 Permits & Licenses</a>
+        <a href="fishcatch.html" class="nav-item">⚖️ Fish Catch Records</a>
+        <a href="egg.html" class="nav-item">🥚 Egg Distribution</a>
+        <a href="equipment.html" class="nav-item">🚤 Boat & Equipment</a>
+        <a href="inspection.html" class="nav-item">🔍 Inspection Reports</a>
+
+        <div class="nav-section-title">Utility</div>
+        <a href="reports.html" class="nav-item">📈 Reports</a>
+       <a href="search.html" class="nav-item">🔎 Global Search</a>
+        <a href="backup.html" class="nav-item">💾 Backup Data</a>
+        <a href="settings.html" class="nav-item">⚙️ Settings</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-info-mini">
+            <div class="user-avatar">AD</div>
+            <div class="user-details">
+              <h4>Admin Officer</h4>
+              <p>Municipal Unit</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" class="btn btn-outline btn-sm" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-block">
+          <h2>Permit & License Management</h2>
+          <p>Issue, monitor, and renew municipal commercial and subsistence fishing clearances</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="openAddModal()">+ Issue New Permit</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <div class="card">
+          <div class="card-body">
+            <!-- Search & Filter Bar -->
+            <div class="toolbar-grid">
+              <div class="search-input-wrap">
+                <span class="search-icon-fixed">🔍</span>
+                <input type="text" id="search-input" placeholder="Search by Permit #, Fisherfolk Name, or ID...">
+              </div>
+
+              <select id="status-filter" class="filter-select">
+                <option value="ALL">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Pending Renewal">Pending Renewal</option>
+                <option value="Expired">Expired</option>
+              </select>
+
+              <select id="type-filter" class="filter-select">
+                <option value="ALL">All Permit Types</option>
+                <option value="Commercial Fishing Permit">Commercial Fishing Permit</option>
+                <option value="Small Gear & Hook License">Small Gear & Hook License</option>
+                <option value="Motorized Vessel Clearance">Motorized Vessel Clearance</option>
+                <option value="Aquaculture Auxiliary License">Aquaculture Auxiliary License</option>
+              </select>
+            </div>
+
+            <!-- Permits Table -->
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Permit #</th>
+                    <th>Fisherfolk ID</th>
+                    <th>Licensee Name</th>
+                    <th>Permit Type</th>
+                    <th>Issue Date</th>
+                    <th>Expiration</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="permits-tbody">
+                  <!-- Dynamic Rows populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal Popup -->
+  <div class="modal-backdrop" id="permit-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Issue New License</h3>
+        <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      </div>
+
+      <form id="permit-form">
+        <div class="modal-body">
+          <input type="hidden" id="edit-id">
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="p-no">Permit License Number *</label>
+              <input type="text" id="p-no" required readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="p-ffid">Fisherfolk Reference ID *</label>
+              <input type="text" id="p-ffid" placeholder="e.g. FF-2026-001" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="p-name">Licensee Full Name *</label>
+              <input type="text" id="p-name" placeholder="Enter complete legal name" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="p-type">Permit Type *</label>
+              <select id="p-type">
+                <option value="Commercial Fishing Permit">Commercial Fishing Permit</option>
+                <option value="Small Gear & Hook License">Small Gear & Hook License</option>
+                <option value="Motorized Vessel Clearance">Motorized Vessel Clearance</option>
+                <option value="Aquaculture Auxiliary License">Aquaculture Auxiliary License</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="p-issue">Issue Date *</label>
+              <input type="date" id="p-issue" required>
+            </div>
+
+            <div class="form-group">
+              <label for="p-exp">Expiration Date *</label>
+              <input type="date" id="p-exp" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="p-status">Permit Status</label>
+              <select id="p-status">
+                <option value="Active">Active</option>
+                <option value="Pending Renewal">Pending Renewal</option>
+                <option value="Expired">Expired</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Permit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="permits.js"></script>
+</body>
+</html>

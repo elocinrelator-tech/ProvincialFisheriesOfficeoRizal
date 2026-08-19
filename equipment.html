@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boat & Equipment Registry - Fisheries MIS</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo-icon">🐟</div>
+        <div class="brand-text">
+          <h1>Fisheries MIS</h1>
+          <span>Regulatory Office</span>
+        </div>
+      </div>
+
+      <div class="nav-scroller">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+        <a href="fisherfolk.html" class="nav-item">👥 Fisherfolk Registry</a>
+        <a href="permits.html" class="nav-item">📜 Permits & Licenses</a>
+        <a href="fishcatch.html" class="nav-item">⚖️ Fish Catch Records</a>
+        <a href="egg.html" class="nav-item">🥚 Egg Distribution</a>
+        <a href="equipment.html" class="nav-item active">🚤 Boat & Equipment</a>
+        <a href="inspection.html" class="nav-item">🔍 Inspection Reports</a>
+
+        <div class="nav-section-title">Utility</div>
+        <a href="reports.html" class="nav-item">📈 Reports</a>
+        <a href="search.html" class="nav-item">🔎 Global Search</a>
+        <a href="backup.html" class="nav-item">💾 Backup Data</a>
+        <a href="settings.html" class="nav-item">⚙️ Settings</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-info-mini">
+            <div class="user-avatar">AD</div>
+            <div class="user-details">
+              <h4>Admin Officer</h4>
+              <p>Municipal Unit</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" class="btn btn-outline btn-sm" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-block">
+          <h2>Municipal Vessel & Equipment Registry</h2>
+          <p>Register and inspect local fishing boats, motorized bancas, and municipal gears</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="openAddModal()">+ Register Boat / Gear</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Live Inventory Metrics Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🚤</div>
+            <div class="metric-content">
+              <h3 id="stat-total-boats">0</h3>
+              <p>Total Registered Vessels</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">⚓</div>
+            <div class="metric-content">
+              <h3 id="stat-operational-boats">0</h3>
+              <p>Operational Vessels</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🛠️</div>
+            <div class="metric-content">
+              <h3 id="stat-maintenance-boats">0</h3>
+              <p>Under Maintenance</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🚫</div>
+            <div class="metric-content">
+              <h3 id="stat-decommissioned-boats">0</h3>
+              <p>Decommissioned</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registry Card -->
+        <div class="card">
+          <div class="card-body">
+            <!-- Search & Filter Controls -->
+            <div class="toolbar-grid">
+              <div class="search-input-wrap">
+                <span class="search-icon-fixed">🔍</span>
+                <input type="text" id="search-input" placeholder="Search by Reg #, Owner, or Vessel ID...">
+              </div>
+
+              <select id="status-filter" class="filter-select">
+                <option value="ALL">All Statuses</option>
+                <option value="Operational">Operational</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Decommissioned">Decommissioned</option>
+              </select>
+
+              <select id="type-filter" class="filter-select">
+                <option value="ALL">All Vessel Types</option>
+                <option value="Motorized Banca (16 HP)">Motorized Banca (16 HP)</option>
+                <option value="Motorized Banca (6.5 HP)">Motorized Banca (6.5 HP)</option>
+                <option value="Non-motorized Dugout Boat">Non-motorized Dugout Boat</option>
+                <option value="Fiberglass Patrol Craft">Fiberglass Patrol Craft</option>
+                <option value="Gill Net & Trawl Set">Gill Net & Trawl Set</option>
+              </select>
+            </div>
+
+            <!-- Vessels Table -->
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Equipment ID</th>
+                    <th>Boat Reg. Number</th>
+                    <th>Owner / Fisherfolk</th>
+                    <th>Vessel / Gear Type</th>
+                    <th>Description & Specs</th>
+                    <th>Status</th>
+                    <th>Reg. Date</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="eq-tbody">
+                  <!-- JS populated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal Popup -->
+  <div class="modal-backdrop" id="eq-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Register Vessel / Equipment</h3>
+        <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      </div>
+
+      <form id="eq-form">
+        <div class="modal-body">
+          <input type="hidden" id="edit-id">
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="eq-id">Equipment ID *</label>
+              <input type="text" id="eq-id" required readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="eq-regno">Boat / Vessel Reg # *</label>
+              <input type="text" id="eq-regno" placeholder="e.g. BOAT-MUNI-104" required>
+            </div>
+
+            <div class="form-group">
+              <label for="eq-ffid">Fisherfolk Reference ID</label>
+              <input type="text" id="eq-ffid" placeholder="e.g. FF-2026-001" required>
+            </div>
+
+            <div class="form-group">
+              <label for="eq-owner">Owner Full Name *</label>
+              <input type="text" id="eq-owner" placeholder="Full name of owner" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="eq-type">Vessel / Equipment Type *</label>
+              <select id="eq-type" required>
+                <option value="Motorized Banca (16 HP)">Motorized Banca (16 HP)</option>
+                <option value="Motorized Banca (6.5 HP)">Motorized Banca (6.5 HP)</option>
+                <option value="Non-motorized Dugout Boat">Non-motorized Dugout Boat</option>
+                <option value="Fiberglass Patrol Craft">Fiberglass Patrol Craft</option>
+                <option value="Gill Net & Trawl Set">Gill Net & Trawl Set</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="eq-desc">Description & Specifications</label>
+              <textarea id="eq-desc" rows="2" placeholder="e.g. 24-foot marine plywood hull, blue outriggers, Briggs engine"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="eq-status">Vessel Status *</label>
+              <select id="eq-status" required>
+                <option value="Operational">Operational</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Decommissioned">Decommissioned</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="eq-regdate">Registration Date *</label>
+              <input type="date" id="eq-regdate" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Boat Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="equipment.js"></script>
+</body>
+</html>

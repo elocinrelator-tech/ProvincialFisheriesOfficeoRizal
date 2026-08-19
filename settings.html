@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Fisheries MIS</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo-icon">🐟</div>
+        <div class="brand-text">
+          <h1>Fisheries MIS</h1>
+          <span>Regulatory Office</span>
+        </div>
+      </div>
+
+      <div class="nav-scroller">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+        <a href="fisherfolk.html" class="nav-item">👥 Fisherfolk Registry</a>
+        <a href="permits.html" class="nav-item">📜 Permits & Licenses</a>
+        <a href="fishcatch.html" class="nav-item">⚖️ Fish Catch Records</a>
+        <a href="egg.html" class="nav-item">🥚 Egg Distribution</a>
+        <a href="equipment.html" class="nav-item">🚤 Boat & Equipment</a>
+        <a href="inspection.html" class="nav-item">🔍 Inspection Reports</a>
+
+        <div class="nav-section-title">Utility</div>
+        <a href="reports.html" class="nav-item">📈 Reports</a>
+        <a href="search.html" class="nav-item">🔎 Global Search</a>
+        <a href="backup.html" class="nav-item">💾 Backup Data</a>
+        <a href="settings.html" class="nav-item active">⚙️ Settings</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-info-mini">
+            <div class="user-avatar">AD</div>
+            <div class="user-details">
+              <h4>Admin Officer</h4>
+              <p>Municipal Unit</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" class="btn btn-outline btn-sm" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-block">
+          <h2>System Settings & Office Configuration</h2>
+          <p>Manage municipal office parameters, administrator credentials, and preferences</p>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- CARD 1: MUNICIPAL OFFICE DETAILS -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🏢 Municipal Office & Portal Branding</h3>
+          </div>
+          <div class="card-body">
+            <form id="office-settings-form">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="set-sys-name">System Display Title</label>
+                  <input type="text" id="set-sys-name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="set-office-name">Official Department / Office Name</label>
+                  <input type="text" id="set-office-name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="set-muni-loc">Municipality & Province</label>
+                  <input type="text" id="set-muni-loc" placeholder="e.g. Coastal Municipality, Region IV" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="set-contact-email">Official Contact Email / Tel</label>
+                  <input type="text" id="set-contact-email" placeholder="fisheries.office@gov.ph">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">💾 Save Office Details</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- CARD 2: ADMIN PROFILE & SECURITY -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🔒 Administrator Profile & Security</h3>
+          </div>
+          <div class="card-body">
+            <form id="security-form">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="admin-user-display">Active Username</label>
+                  <input type="text" id="admin-user-display" value="admin" readonly style="background:#f1f5f9;">
+                </div>
+
+                <div class="form-group">
+                  <label for="admin-role-display">System Role</label>
+                  <input type="text" id="admin-role-display" value="Fisheries Regulatory Administrator" readonly style="background:#f1f5f9;">
+                </div>
+
+                <div class="form-group">
+                  <label for="new-pass">Change Password</label>
+                  <input type="password" id="new-pass" placeholder="Enter new password (min. 6 chars)">
+                </div>
+
+                <div class="form-group">
+                  <label for="confirm-pass">Confirm New Password</label>
+                  <input type="password" id="confirm-pass" placeholder="Re-type new password">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-navy">🔑 Update Password</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- CARD 3: SYSTEM ENVIRONMENT INFO -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">ℹ️ System Environment & Prototype Status</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-grid-2">
+              <div>
+                <p><strong>System Version:</strong> <code>1.0.0-PROTOTYPE</code></p>
+                <p style="margin-top: 6px;"><strong>Storage Architecture:</strong> <code>HTML5 LocalStorage Engine (Client-Side)</code></p>
+                <p style="margin-top: 6px;"><strong>Target Deployment:</strong> <code>GitHub Pages (Static Web)</code></p>
+              </div>
+              <div>
+                <p><strong>Backend Status:</strong> <code>Zero External Dependencies (Pure Vanilla JS)</code></p>
+                <p style="margin-top: 6px;"><strong>Last Login Session:</strong> <span id="session-timestamp">-</span></p>
+                <p style="margin-top: 6px;"><strong>Total Active Modules:</strong> <code>11 Functional Modules</code></p>
+              </div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid var(--surface-border); margin: 20px 0;">
+            <button class="btn btn-outline" onclick="handleLogout()">🚪 Logout Admin Session</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

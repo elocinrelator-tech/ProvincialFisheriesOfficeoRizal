@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fish Catch Records - Fisheries MIS</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo-icon">🐟</div>
+        <div class="brand-text">
+          <h1>Fisheries MIS</h1>
+          <span>Regulatory Office</span>
+        </div>
+      </div>
+
+      <div class="nav-scroller">
+        <div class="nav-section-title">Core Management</div>
+        <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+        <a href="fisherfolk.html" class="nav-item">👥 Fisherfolk Registry</a>
+        <a href="permits.html" class="nav-item">📜 Permits & Licenses</a>
+        <a href="fishcatch.html" class="nav-item active">⚖️ Fish Catch Records</a>
+        <a href="egg.html" class="nav-item">🥚 Egg Distribution</a>
+        <a href="equipment.html" class="nav-item">🚤 Boat & Equipment</a>
+        <a href="inspection.html" class="nav-item">🔍 Inspection Reports</a>
+
+        <div class="nav-section-title">Utility</div>
+        <a href="reports.html" class="nav-item">📈 Reports</a>
+        <a href="search.html" class="nav-item">🔎 Global Search</a>
+        <a href="backup.html" class="nav-item">💾 Backup Data</a>
+        <a href="settings.html" class="nav-item">⚙️ Settings</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-info-mini">
+            <div class="user-avatar">AD</div>
+            <div class="user-details">
+              <h4>Admin Officer</h4>
+              <p>Municipal Unit</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" class="btn btn-outline btn-sm" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-title-block">
+          <h2>Fish Catch & Landing Records</h2>
+          <p>Track municipal fish production volume, harvest species, and fishing methods</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="openAddModal()">+ Log Daily Catch</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- Metric Cards: Live Quantity Tracking -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon-wrap">⚖️</div>
+            <div class="metric-content">
+              <h3 id="stat-total-kg">0 kg</h3>
+              <p>Total Catch Volume</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">🐟</div>
+            <div class="metric-content">
+              <h3 id="stat-top-species">-</h3>
+              <p>Top Harvest Species</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">📊</div>
+            <div class="metric-content">
+              <h3 id="stat-avg-kg">0 kg</h3>
+              <p>Average Yield / Log</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-wrap">📝</div>
+            <div class="metric-content">
+              <h3 id="stat-total-logs">0</h3>
+              <p>Total Recorded Trips</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Bar Chart: Catch Trends -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Fish Catch Distribution by Species (kg)</h3>
+            <span style="font-size: 12px; color: var(--text-muted);">Hover on bars to view exact weight</span>
+          </div>
+          <div class="card-body">
+            <div class="bar-chart-container" id="species-bar-chart">
+              <!-- Dynamically generated bars -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Ledger Table -->
+        <div class="card">
+          <div class="card-body">
+            <!-- Search & Filter Controls -->
+            <div class="toolbar-grid">
+              <div class="search-input-wrap">
+                <span class="search-icon-fixed">🔍</span>
+                <input type="text" id="search-input" placeholder="Search species, fisherfolk name, or Catch ID...">
+              </div>
+
+              <select id="species-filter" class="filter-select">
+                <option value="ALL">All Species</option>
+                <option value="Yellowfin Tuna">Yellowfin Tuna</option>
+                <option value="Milkfish (Bangus)">Milkfish (Bangus)</option>
+                <option value="Mackerel (Tanigue)">Mackerel (Tanigue)</option>
+                <option value="Roundscad (Galunggong)">Roundscad (Galunggong)</option>
+                <option value="Tilapia">Tilapia</option>
+                <option value="Squid (Pusit)">Squid (Pusit)</option>
+              </select>
+
+              <select id="area-filter" class="filter-select">
+                <option value="ALL">All Fishing Areas</option>
+                <option value="Municipal Waters Area 1">Municipal Waters Area 1</option>
+                <option value="Municipal Waters Area 2">Municipal Waters Area 2</option>
+                <option value="Estuary Zone B">Estuary Zone B</option>
+                <option value="Outer Reef Sector 4">Outer Reef Sector 4</option>
+              </select>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Catch ID</th>
+                    <th>Date</th>
+                    <th>Fisherfolk Name</th>
+                    <th>Species</th>
+                    <th>Quantity</th>
+                    <th>Fishing Area</th>
+                    <th>Method Used</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="catch-tbody">
+                  <!-- JS generated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal Popup -->
+  <div class="modal-backdrop" id="catch-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Log Fish Catch</h3>
+        <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      </div>
+
+      <form id="catch-form">
+        <div class="modal-body">
+          <input type="hidden" id="edit-id">
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="c-id">Catch ID *</label>
+              <input type="text" id="c-id" required readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="c-date">Catch Date *</label>
+              <input type="date" id="c-date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="c-ffid">Fisherfolk ID Reference</label>
+              <input type="text" id="c-ffid" placeholder="e.g. FF-2026-001" required>
+            </div>
+
+            <div class="form-group">
+              <label for="c-name">Fisherfolk Name *</label>
+              <input type="text" id="c-name" placeholder="Full name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="c-species">Species *</label>
+              <select id="c-species" required>
+                <option value="Yellowfin Tuna">Yellowfin Tuna</option>
+                <option value="Milkfish (Bangus)">Milkfish (Bangus)</option>
+                <option value="Mackerel (Tanigue)">Mackerel (Tanigue)</option>
+                <option value="Roundscad (Galunggong)">Roundscad (Galunggong)</option>
+                <option value="Tilapia">Tilapia</option>
+                <option value="Squid (Pusit)">Squid (Pusit)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-qty">Quantity Weight (in kg) *</label>
+              <input type="number" step="0.1" id="c-qty" min="0.1" placeholder="e.g. 85.5" required>
+            </div>
+
+            <div class="form-group">
+              <label for="c-area">Fishing Area *</label>
+              <select id="c-area">
+                <option value="Municipal Waters Area 1">Municipal Waters Area 1</option>
+                <option value="Municipal Waters Area 2">Municipal Waters Area 2</option>
+                <option value="Estuary Zone B">Estuary Zone B</option>
+                <option value="Outer Reef Sector 4">Outer Reef Sector 4</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-method">Fishing Method Used</label>
+              <select id="c-method">
+                <option value="Handline">Handline</option>
+                <option value="Gill Net">Gill Net</option>
+                <option value="Multiple Handline">Multiple Handline</option>
+                <option value="Fish Trap / Bubo">Fish Trap / Bubo</option>
+                <option value="Longline">Longline</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Catch Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="fishcatch.js"></script>
+</body>
+</html>
