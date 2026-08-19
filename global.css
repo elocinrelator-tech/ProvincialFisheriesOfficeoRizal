@@ -509,8 +509,20 @@ a {
 }
 
 @media (max-width: 900px) {
-  .sidebar { transform: translateX(-100%); }
-  .main-wrapper { margin-left: 0; }
-  .form-grid-2 { grid-template-columns: 1fr; }
-  .form-group.full-width { grid-column: span 1; }
+  .sidebar {
+    transform: translateX(0);
+  }
+
+  .main-wrapper {
+    margin-left: var(--sidebar-w);
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: span 1;
+  }
 }
+Se
